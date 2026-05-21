@@ -11,3 +11,9 @@ body,
 #root {
   height: 100%;
 }
+
+@layer components {
+  .input {
+    @apply border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500;
+  }
+}

@@ -28,6 +28,16 @@ const envSchema = z.object({
   RATE_LIMIT_MAX: z.coerce.number().default(100),
 
   LOG_LEVEL: z.string().default('info'),
+
+  // SMTP — all optional. If SMTP_HOST is empty, the mailer logs to stdout instead.
+  SMTP_HOST: z.string().optional(),
+  SMTP_PORT: z.coerce.number().default(587),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASSWORD: z.string().optional(),
+  SMTP_FROM: z.string().default('Sales CRM <noreply@example.com>'),
+
+  // Used in password-reset emails to build the link the user clicks.
+  APP_PUBLIC_URL: z.string().url().default('http://localhost:5173'),
 });
 
 const parsed = envSchema.safeParse(process.env);

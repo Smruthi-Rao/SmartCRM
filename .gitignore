@@ -43,3 +43,6 @@ backend/prisma/migrations/dev.db*
 # Misc
 .cache/
 .turbo/
+
+# Claude Code (local settings only — shareable settings.json may be committed)
+.claude/settings.local.json
